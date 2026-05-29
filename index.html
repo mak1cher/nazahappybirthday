@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#3d1515" />
+  <title>С ДР, Nazalada!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hud hidden" id="hud">
+    <div class="hud-stack">
+      <div class="xp-balance" id="xp-balance">
+        <span class="xp-balance__icon" aria-hidden="true">⚡</span>
+        <span class="xp-balance__value" id="xp-amount">0</span>
+        <span class="xp-balance__label">XP</span>
+      </div>
+      <button type="button" class="hud-shop-btn hidden" id="btn-open-shop" title="Магазин подарков">🎁 Подарок</button>
+    </div>
+  </header>
+
+  <!-- START -->
+  <section id="screen-start" class="screen active">
+    <div class="hero-photo" id="hero-photo">
+      <img src="assets/hero.jpg" alt="" id="hero-img" />
+      <div class="hero-photo__shade"></div>
+    </div>
+    <div class="hero-content">
+      <h1>Nazalada</h1>
+      <p class="tagline">Просто нажми кнопку дружище</p>
+      <button type="button" class="btn btn--big btn--primary" id="btn-start">Погнали!</button>
+      <label class="sound-opt">
+        <input type="checkbox" id="sound-enabled" checked />
+        Звук и музыка
+      </label>
+      <button type="button" class="btn btn--replay-start" data-replay>Начать заново</button>
+    </div>
+  </section>
+
+  <!-- ADVANCEMENTS MAP -->
+  <section id="screen-advancements" class="screen">
+    <div class="adv-header">
+      <div class="adv-tabs" aria-hidden="true">
+        <span class="adv-tab adv-tab--on"></span>
+        <span class="adv-tab"></span>
+        <span class="adv-tab"></span>
+        <span class="adv-tab"></span>
+        <span class="adv-tab"></span>
+      </div>
+      <h2 class="adv-title">Достижения</h2>
+      <p class="adv-hint">Забирай награду — откроются новые квесты</p>
+    </div>
+    <div class="adv-scroll">
+      <div class="adv-canvas" id="adv-canvas">
+        <svg class="adv-lines" id="adv-lines" aria-hidden="true"></svg>
+        <div class="adv-nodes" id="adv-nodes"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHOP -->
+  <section id="screen-shop" class="screen">
+    <div class="shop-header">
+      <h2>🎁 Магазин подарков</h2>
+      <p class="shop-sub">Один главный подарок — настоящее поздравление</p>
+    </div>
+    <ul class="shop-list" id="shop-list"></ul>
+    <button type="button" class="btn btn--replay-shop" data-replay>Начать заново</button>
+    <div class="shop-earn" id="shop-earn">
+      <p class="shop-earn__lead">Не хватает XP на подарок?</p>
+      <button type="button" class="btn btn--earn" id="btn-earn">ЗАРАБОТАТЬ</button>
+      <div class="earn-panel hidden" id="earn-panel">
+        <p class="earn-panel__title">🐍 Змейка XP</p>
+        <p class="earn-panel__hint">Набери 20 очков — получишь 66 XP · свайп или кнопки</p>
+        <p class="earn-panel__progress">
+          Очки: <span id="earn-progress">0</span> / 20
+        </p>
+        <div class="snake-wrap">
+          <canvas id="earn-snake-canvas" aria-label="Змейка"></canvas>
+          <p class="snake-overlay hidden" id="snake-overlay"></p>
+        </div>
+        <div class="snake-controls" aria-label="Управление">
+          <button type="button" class="snake-pad snake-pad--up" data-snake-dir="up" aria-label="Вверх">▲</button>
+          <button type="button" class="snake-pad snake-pad--left" data-snake-dir="left" aria-label="Влево">◀</button>
+          <button type="button" class="snake-pad snake-pad--right" data-snake-dir="right" aria-label="Вправо">▶</button>
+          <button type="button" class="snake-pad snake-pad--down" data-snake-dir="down" aria-label="Вниз">▼</button>
+        </div>
+        <button type="button" class="btn btn--snake-restart" id="btn-snake-restart">↻ Заново</button>
+        <button type="button" class="btn earn-panel__close" id="btn-earn-close">Свернуть</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- GIFT REVEAL -->
+  <section id="screen-gift" class="screen gift-screen">
+    <div class="gift-fx-layer" id="gift-fx-layer" aria-hidden="true">
+      <div class="gift-fireworks">
+        <span class="gift-fw gift-fw--1"></span>
+        <span class="gift-fw gift-fw--2"></span>
+        <span class="gift-fw gift-fw--3"></span>
+        <span class="gift-fw gift-fw--4"></span>
+        <span class="gift-fw gift-fw--5"></span>
+        <span class="gift-fw gift-fw--6"></span>
+      </div>
+      <div class="gift-burst gift-burst--1" aria-hidden="true">🎉</div>
+      <div class="gift-burst gift-burst--2" aria-hidden="true">👏</div>
+      <div class="gift-burst gift-burst--3" aria-hidden="true">🎊</div>
+      <div class="gift-burst gift-burst--4" aria-hidden="true">✨</div>
+      <div class="gift-burst gift-burst--5" aria-hidden="true">🔥</div>
+      <div class="gift-burst gift-burst--6" aria-hidden="true">🥳</div>
+    </div>
+    <div class="gift-stage" id="gift-stage">
+      <p class="gift-stage__tagline hidden" id="gift-tagline">СЮРПРИЗ!!!</p>
+      <div class="gift-stage__show">
+        <div class="gift-sparkles" aria-hidden="true">✨✨✨</div>
+        <div class="gift-box-wrap" id="gift-box-wrap">
+          <div class="gift-box" aria-hidden="true">
+            <div class="gift-box__bow">🎀</div>
+            <div class="gift-box__lid"></div>
+            <div class="gift-box__body"></div>
+            <div class="gift-box__shine" aria-hidden="true"></div>
+          </div>
+        </div>
+        <div class="gift-figure hidden" id="gift-figure" aria-hidden="true">
+          <img class="gift-mascot" src="assets/gift-mascot.svg" alt="" width="200" height="240" />
+          <p class="gift-figure__caption">Легендарный ведущий церемонии</p>
+        </div>
+      </div>
+      <div class="gift-stage__footer">
+        <div class="gift-message hidden" id="gift-message">
+          <div class="gift-message__scroll">
+            <p class="gift-message__text" id="gift-message-text"></p>
+          </div>
+        </div>
+        <div class="gift-actions hidden" id="gift-actions">
+          <button type="button" class="btn btn--primary" id="btn-gift-back">← К достижениям</button>
+          <button type="button" class="btn btn--replay-shop" data-replay>Начать заново</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL -->
+  <section id="screen-final" class="screen">
+    <div class="final-wrap">
+      <p class="final-emoji">🎉</p>
+      <h2>С Днём Рождения, Nazalada!</h2>
+      <p class="final-text">[ Финальное поздравление — допишешь ]</p>
+      <p class="final-purchases" id="final-purchases"></p>
+      <button type="button" class="btn" id="btn-replay">Начать заново</button>
+    </div>
+  </section>
+
+  <!-- Achievement modal -->
+  <div class="adv-modal hidden" id="adv-modal" role="dialog" aria-modal="true">
+    <div class="adv-modal__backdrop" id="modal-backdrop"></div>
+    <div class="adv-modal__card">
+      <button type="button" class="adv-modal__close" id="modal-close" aria-label="Закрыть">×</button>
+      <div class="adv-modal__photo" id="modal-photo">
+        <img src="" alt="" id="modal-img" />
+        <div class="adv-modal__photo-ph hidden" id="modal-photo-ph"></div>
+      </div>
+      <h3 class="adv-modal__title" id="modal-title"></h3>
+      <p class="adv-modal__story" id="modal-story"></p>
+      <div class="adv-modal__quest hidden" id="modal-quest">
+        <div class="adv-quest__row">
+          <span class="adv-quest__label">Задание</span>
+          <p class="adv-quest__text" id="modal-quest-objective"></p>
+        </div>
+        <div class="adv-quest__row adv-quest__row--reward">
+          <span class="adv-quest__label">Награда</span>
+          <p class="adv-quest__text" id="modal-quest-reward"></p>
+        </div>
+      </div>
+      <p class="adv-modal__ps hidden" id="modal-ps"></p>
+      <button type="button" class="btn btn--primary btn--claim hidden" id="btn-claim">
+        <span class="btn-claim__line">Квест выполнен</span>
+        <span class="btn-claim__line btn-claim__line--xp">получить награду · +100 XP</span>
+      </button>
+      <p class="adv-modal__claimed hidden" id="modal-claimed">Уже получено</p>
+    </div>
+  </div>
+
+  <div class="mc-toast hidden" id="mc-toast" role="status" aria-live="polite">
+    <div class="mc-toast__banner">
+      <div class="mc-toast__body">
+        <div class="mc-toast__icon-wrap" aria-hidden="true">
+          <span class="mc-toast__icon" id="mc-toast-icon"></span>
+        </div>
+        <div class="mc-toast__text">
+          <p class="mc-toast__get">Achievement get!</p>
+          <p class="mc-toast__title" id="mc-toast-title"></p>
+          <p class="mc-toast__desc hidden" id="mc-toast-desc" aria-hidden="true"></p>
+        </div>
+      </div>
+      <p class="mc-toast__xp" id="mc-toast-xp">+100 XP</p>
+    </div>
+  </div>
+
+  <div id="xp-fly-layer" aria-hidden="true"></div>
+
+  <p id="forbidden-hint" class="forbidden-hint hidden" aria-live="polite">ЗАБОРОНЕНО</p>
+
+  <div id="birthday-fx" class="birthday-fx hidden" aria-hidden="true">
+    <canvas id="birthday-confetti"></canvas>
+    <div class="birthday-fireworks">
+      <span class="birthday-fw birthday-fw--1"></span>
+      <span class="birthday-fw birthday-fw--2"></span>
+      <span class="birthday-fw birthday-fw--3"></span>
+      <span class="birthday-fw birthday-fw--4"></span>
+      <span class="birthday-fw birthday-fw--5"></span>
+    </div>
+  </div>
+
+  <script src="audio.js"></script>
+  <script src="snake-earn.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
